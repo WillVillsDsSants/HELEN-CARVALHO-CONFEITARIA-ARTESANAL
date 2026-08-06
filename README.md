@@ -83,16 +83,22 @@ A lista completa de slots, com o enquadramento esperado de cada um, está em
 
 ### Sobre as imagens que já estão no repositório
 
-São 11 fotos do Unsplash, usadas como referência de layout. Elas passaram por
-curadoria visual: cada uma foi aberta e comparada com a direção de arte. Foram
-descartadas as imagens com rosa, vermelho, fundo colorido, buquê berrante ou
-cozinha industrial, mesmo quando o assunto batia.
+São **11 imagens originais** do Unsplash, usadas como referência de layout. Elas
+passaram por curadoria visual: cada uma foi aberta e comparada com a direção de
+arte. Foram descartadas as que tinham rosa, vermelho, fundo colorido, buquê
+berrante ou cozinha industrial, mesmo quando o assunto batia.
 
-Os 26 slots restantes ficaram propositalmente na placa verde. Preencher com
-fotografia fora da identidade seria pior do que deixar um espaço tratado.
+**Atenção:** essas 11 imagens estão repetidas em 35 slots para que nenhum espaço
+ficasse vazio. Ou seja, a mesma foto aparece em mais de um lugar, e isso é
+visível na grade do catálogo. É estado de maquete, não de publicação.
 
-Os cartões do catálogo pedem a fotografia própria da Helen, produto por produto.
-É o que vai sustentar a percepção de valor.
+Substituir por fotografia própria da Helen, produto por produto, é o que resolve
+a repetição e sustenta a percepção de valor. Basta salvar cada arquivo com o
+nome do slot: o manifesto se atualiza sozinho.
+
+Dois slots seguem na placa verde de propósito, à espera de foto de bolo:
+`bolo-red-velvet` e `bolo-naked`. Só existe uma fotografia de bolo no conjunto, e
+repeti-la três vezes na mesma grade ficaria pior do que o espaço tratado.
 
 Para rebaixar tudo por uma URL externa em vez de arquivo local, use `overrides`
 em [lib/images.ts](lib/images.ts) e registre o domínio em `images.remotePatterns`

@@ -65,9 +65,9 @@ export const faq = [
       'Entregamos em Bauru e cidades vizinhas. Para casamentos, montamos a mesa no local do evento.',
   },
   {
-    question: 'É possível degustar antes de fechar?',
+    question: 'Vocês montam a mesa no local do evento?',
     answer:
-      'Para casamentos e eventos, agendamos uma degustação com hora marcada no ateliê.',
+      'Sim. Para casamentos e eventos, levamos os doces, a louça e os suportes e montamos a mesa no dia.',
   },
   {
     question: 'Como funciona o pagamento?',

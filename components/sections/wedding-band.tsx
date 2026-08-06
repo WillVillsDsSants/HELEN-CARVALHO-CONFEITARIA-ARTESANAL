@@ -35,13 +35,14 @@ export function WeddingBand() {
             </h2>
 
             <p className="mt-7 text-[0.9375rem] leading-relaxed text-cream/70 pretty md:text-base">
-              Degustação com hora marcada, curadoria de sabores e montagem no
-              local do evento. Trabalhamos com uma agenda limitada por mês.
+              Curadoria de sabores com os noivos, quantidades calculadas por
+              convidado e montagem no local do evento. Trabalhamos com uma
+              agenda limitada por mês.
             </p>
 
             <ul className="mt-10 divide-y divide-cream/12 border-y border-cream/12">
               {[
-                'Degustação no ateliê',
+                'Curadoria de sabores com os noivos',
                 'Quantidades calculadas por convidado',
                 'Louça e suportes inclusos',
                 'Montagem no dia do evento',
