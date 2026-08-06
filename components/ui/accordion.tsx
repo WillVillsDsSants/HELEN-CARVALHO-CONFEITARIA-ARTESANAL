@@ -2,7 +2,6 @@
 
 import * as React from 'react'
 import * as AccordionPrimitive from '@radix-ui/react-accordion'
-import { Plus } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
 
@@ -14,7 +13,7 @@ const AccordionItem = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <AccordionPrimitive.Item
     ref={ref}
-    className={cn('border-b border-champagne/30', className)}
+    className={cn('border-b border-olive-deep/12', className)}
     {...props}
   />
 ))
@@ -28,16 +27,20 @@ const AccordionTrigger = React.forwardRef<
     <AccordionPrimitive.Trigger
       ref={ref}
       className={cn(
-        'group flex flex-1 items-center justify-between gap-6 py-6 text-left font-serif text-lg font-light text-cocoa transition-colors duration-300 hover:text-olive md:text-xl',
+        'group flex flex-1 items-center justify-between gap-6 py-7 text-left font-serif text-lg font-light text-olive-deep transition-colors duration-300 hover:text-olive md:text-xl',
         className,
       )}
       {...props}
     >
       {children}
-      <Plus
-        className="size-4 shrink-0 text-champagne transition-transform duration-500 ease-editorial group-data-[state=open]:rotate-45"
-        strokeWidth={1.25}
-      />
+      {/* Cruz desenhada em dois filetes. Gira ao abrir. */}
+      <span
+        aria-hidden="true"
+        className="relative size-3 shrink-0 transition-transform duration-500 ease-editorial group-data-[state=open]:rotate-45"
+      >
+        <span className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-olive" />
+        <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-olive transition-opacity duration-500 group-data-[state=open]:opacity-100" />
+      </span>
     </AccordionPrimitive.Trigger>
   </AccordionPrimitive.Header>
 ))
@@ -52,7 +55,7 @@ const AccordionContent = React.forwardRef<
     className="overflow-hidden data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
     {...props}
   >
-    <div className={cn('max-w-measure pb-7 pr-8 leading-relaxed text-cocoa/70 pretty', className)}>
+    <div className={cn('max-w-measure pb-8 pr-8 leading-relaxed text-cocoa/75 pretty', className)}>
       {children}
     </div>
   </AccordionPrimitive.Content>

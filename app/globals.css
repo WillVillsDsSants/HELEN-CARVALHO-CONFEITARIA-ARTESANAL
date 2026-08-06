@@ -1,26 +1,173 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@source '../app';
+@source '../components';
+@source '../data';
+@source '../lib';
+
+/* ------------------------------------------------------------------
+   Sistema visual Helen Carvalho Doces Finos
+
+   O verde é o protagonista. Ele carrega os títulos, as superfícies de
+   destaque, o rodapé e as ações. O creme existe para dar respiro. O
+   champanhe aparece só em filetes e numerais. O marrom fica restrito a
+   texto secundário e nunca ocupa área.
+------------------------------------------------------------------- */
+
+@theme {
+  /* Verde: identidade */
+  --color-olive: #7e8f55;
+  --color-olive-deep: #59663e;
+  --color-olive-night: #39422a;
+  --color-olive-mist: #eef0e6;
+
+  /* Neutros de respiro */
+  --color-cream: #f6f2ea;
+  --color-cream-deep: #efe9db;
+  --color-white: #ffffff;
+
+  /* Acento e texto secundário */
+  --color-champagne: #c5a46a;
+  --color-cocoa: #5b4030;
+
+  --font-serif: var(--font-cormorant), Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --text-eyebrow: 0.6875rem;
+  --text-eyebrow--line-height: 1;
+  --text-eyebrow--letter-spacing: 0.2em;
+
+  --text-display-sm: 2.5rem;
+  --text-display-sm--line-height: 1.08;
+  --text-display-sm--letter-spacing: -0.01em;
+  --text-display-md: 3.5rem;
+  --text-display-md--line-height: 1.04;
+  --text-display-md--letter-spacing: -0.015em;
+  --text-display-lg: 4.75rem;
+  --text-display-lg--line-height: 1.01;
+  --text-display-lg--letter-spacing: -0.02em;
+
+  --tracking-widest: 0.2em;
+
+  --container-prose: 46ch;
+  --container-measure: 58ch;
+
+  --radius-sm: 2px;
+
+  --shadow-lift: 0 2px 4px rgb(57 66 42 / 0.05), 0 26px 56px -30px rgb(57 66 42 / 0.3);
+  --shadow-drawer: -24px 0 60px -30px rgb(57 66 42 / 0.35);
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-fade-up: fade-up 0.8s var(--ease-editorial) both;
+  --animate-accordion-down: accordion-down 0.35s var(--ease-editorial);
+  --animate-accordion-up: accordion-up 0.3s var(--ease-editorial);
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+/* Faixa central. Larga o suficiente para composições editoriais. */
+@utility container {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 84rem;
+  padding-inline: 1.5rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 4rem;
+  }
+}
 
 @layer base {
   :root {
     --header-height: 4.5rem;
   }
 
-  @media (min-width: 1024px) {
+  @media (width >= 64rem) {
     :root {
       --header-height: 5.5rem;
     }
   }
 
-  * {
-    @apply border-champagne/25;
-  }
-
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--header-height) + 1.5rem);
+    scroll-padding-top: calc(var(--header-height) + 2rem);
     -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    /* Corpo em marrom rebaixado. Nunca chega a dominar. */
+    color: color-mix(in srgb, var(--color-cocoa) 82%, transparent);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    /* Os títulos são verdes. É a decisão que fixa a identidade. */
+    color: var(--color-olive-deep);
+  }
+
+  ::selection {
+    background-color: var(--color-olive);
+    color: var(--color-cream);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-olive);
+    outline-offset: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-cream);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--color-olive) 45%, var(--color-cream));
+    border: 3px solid var(--color-cream);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-olive);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -35,87 +182,104 @@
       transition-duration: 0.01ms !important;
     }
   }
-
-  body {
-    @apply bg-cream text-ink font-sans antialiased;
-    font-feature-settings: 'kern' 1, 'liga' 1;
-    text-rendering: optimizeLegibility;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    @apply font-serif font-light text-cocoa;
-  }
-
-  ::selection {
-    background-color: #e2d3b4;
-    color: #5b4030;
-  }
-
-  :focus-visible {
-    outline: 1px solid #7e8f55;
-    outline-offset: 3px;
-  }
-
-  /* Barra de rolagem discreta, alinhada a paleta. */
-  ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-  ::-webkit-scrollbar-track {
-    background: #f6f2ea;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #e2d3b4;
-    border: 3px solid #f6f2ea;
-    border-radius: 999px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #c5a46a;
-  }
 }
 
 @layer components {
-  /* Sobrelinha em caixa alta usada como assinatura editorial das secoes. */
+  /* Sobrelinha das seções. Sempre verde. */
   .eyebrow {
-    @apply text-eyebrow font-medium uppercase tracking-widest text-olive;
-  }
-
-  /* Filete fino de champanhe. Substitui bordas pesadas. */
-  .hairline {
-    @apply h-px w-full bg-champagne/35;
+    font-size: var(--text-eyebrow);
+    line-height: 1;
+    letter-spacing: 0.2em;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--color-olive);
   }
 
   .link-underline {
-    @apply relative inline-block;
+    position: relative;
+    display: inline-block;
   }
   .link-underline::after {
     content: '';
-    @apply absolute -bottom-1 left-0 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-500 ease-editorial;
+    position: absolute;
+    inset-inline: 0;
+    bottom: -0.25rem;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--ease-editorial);
   }
   .link-underline:hover::after {
-    @apply origin-left scale-x-100;
+    transform: scaleX(1);
+    transform-origin: left;
   }
 
-  /* Textura de papel. Quase imperceptivel, evita o achatamento digital. */
+  /* Textura de papel. Quase imperceptível, tira o achatamento digital. */
   .paper {
-    background-image: radial-gradient(rgba(91, 64, 48, 0.035) 1px, transparent 1px);
+    background-image: radial-gradient(rgb(57 66 42 / 0.04) 1px, transparent 1px);
     background-size: 3px 3px;
+  }
+
+  /* Drawer e overlay. Escritos à mão para controlar a curva. */
+  .drawer-overlay[data-state='open'] {
+    animation: fade-in 0.45s var(--ease-editorial) both;
+  }
+  .drawer-overlay[data-state='closed'] {
+    animation: fade-in 0.3s var(--ease-editorial) reverse both;
+  }
+  .drawer-panel[data-state='open'] {
+    animation: slide-in-right 0.55s var(--ease-editorial) both;
+  }
+  .drawer-panel[data-state='closed'] {
+    animation: slide-in-right 0.35s var(--ease-editorial) reverse both;
+  }
+  .drawer-panel-left[data-state='open'] {
+    animation: slide-in-left 0.5s var(--ease-editorial) both;
+  }
+  .drawer-panel-left[data-state='closed'] {
+    animation: slide-in-left 0.3s var(--ease-editorial) reverse both;
   }
 }
 
-@layer utilities {
-  .section-y {
-    @apply py-20 md:py-28 lg:py-36;
+@keyframes fade-in {
+  from {
+    opacity: 0;
   }
+  to {
+    opacity: 1;
+  }
+}
 
-  .balance {
-    text-wrap: balance;
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
   }
+  to {
+    transform: translateX(0);
+  }
+}
 
-  .pretty {
-    text-wrap: pretty;
+@keyframes slide-in-left {
+  from {
+    transform: translateX(-100%);
   }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@utility balance {
+  text-wrap: balance;
+}
+
+@utility pretty {
+  text-wrap: pretty;
+}
+
+/* Filete de champanhe. Substitui bordas pesadas. */
+@utility rule {
+  height: 1px;
+  width: 100%;
+  background-color: color-mix(in srgb, var(--color-champagne) 45%, transparent);
 }

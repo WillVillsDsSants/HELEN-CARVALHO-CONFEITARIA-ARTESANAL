@@ -1,72 +1,59 @@
+import manifest from '@/lib/photo-manifest.json'
+
 /**
- * PONTO ÚNICO DE TROCA DA FOTOGRAFIA.
+ * Resolução da fotografia.
  *
- * Cada chave abaixo é um espaço de foto do site. Enquanto o valor for `null`,
- * o componente <Photo /> desenha uma placa tonal da marca no lugar.
+ * Basta salvar o arquivo em /public/fotos com o nome do slot:
  *
- * Para publicar as fotos definitivas:
- *   1. salve os arquivos em /public/fotos (ex.: /public/fotos/brigadeiro-belga.jpg)
- *   2. troque o `null` pelo caminho: 'brigadeiro-belga': '/fotos/brigadeiro-belga.jpg'
+ *   public/fotos/brigadeiro-belga.jpg  ->  slot "brigadeiro-belga"
  *
- * Nenhum componente precisa ser alterado.
+ * O manifesto é gerado por scripts/photo-manifest.mjs, que roda sozinho antes
+ * de `npm run dev` e `npm run build`. Slot sem arquivo cai na placa tonal do
+ * <Photo />, então a página nunca mostra imagem quebrada.
  *
- * Direção de arte das fotos: luz natural lateral, fundo limpo, madeira, linho,
- * pedra, louça branca, tons de creme e terra, detalhe verde, profundidade de
- * campo curta. Enquadramento com respiro, sem aparência de banco de imagens.
+ * Direção de arte: luz natural lateral, fundo limpo, madeira, linho, pedra,
+ * louça branca, tons de creme, detalhe verde, profundidade de campo curta.
  */
 
-type PhotoSource = string | null
+const files: Record<string, string> = manifest
 
-export const photos: Record<string, PhotoSource> = {
-  // Hero e institucional
-  'hero-principal': null, // Vertical. Bandeja de doces finos sobre linho, luz de janela.
-  'sobre-atelie': null, // Vertical. Helen finalizando uma peça, mãos em foco.
-  'sobre-detalhe': null, // Quadrada. Detalhe de textura, granulado ou fondant.
-  'contato-ambiente': null, // Horizontal. Bancada do ateliê com louça branca.
+/**
+ * Aponta um slot para uma URL externa (CDN da marca, por exemplo).
+ * Tem prioridade sobre o arquivo local. O domínio precisa estar em
+ * `images.remotePatterns` no next.config.mjs.
+ */
+const overrides: Record<string, string> = {}
 
-  // Categorias
-  'categoria-doces-finos': null,
-  'categoria-brigadeiros': null,
-  'categoria-bem-casados': null,
-  'categoria-bolos': null,
-  'categoria-casamentos': null,
-  'categoria-presentes': null,
-
-  // Catálogo
-  'camafeu-de-nozes': null,
-  'olho-de-sogra': null,
-  'bombom-de-uva': null,
-  'trufa-de-maracuja': null,
-  'brigadeiro-belga': null,
-  'brigadeiro-de-pistache': null,
-  'beijinho-de-coco': null,
-  'brigadeiro-de-nozes': null,
-  'bem-casado-tradicional': null,
-  'bem-casado-limao': null,
-  'bolo-red-velvet': null,
-  'bolo-naked': null,
-  'bolo-cenografico': null,
-  'mesa-casamento': null,
-  'torre-bem-casados': null,
-  'caixa-assinatura': null,
-  'caixa-corporativa': null,
-  'kit-cha-de-bebe': null,
-
-  // Galeria
-  'galeria-01': null,
-  'galeria-02': null,
-  'galeria-03': null,
-  'galeria-04': null,
-  'galeria-05': null,
-  'galeria-06': null,
-
-  // Instagram
-  'instagram-01': null,
-  'instagram-02': null,
-  'instagram-03': null,
-  'instagram-04': null,
+export function getPhoto(name: string): string | null {
+  return overrides[name] ?? files[name] ?? null
 }
 
-export function getPhoto(name: string): PhotoSource {
-  return photos[name] ?? null
-}
+/**
+ * Slots usados no site, com o enquadramento esperado de cada um.
+ * Referência para a produção fotográfica e para scripts/fetch-photos.mjs.
+ */
+export const PHOTO_SLOTS = {
+  'hero-principal': 'Vertical. Bandeja de doces finos sobre linho, luz de janela.',
+  'sobre-atelie': 'Vertical. Helen finalizando uma peça, mãos em foco.',
+  'sobre-detalhe': 'Quadrada. Detalhe de textura, granulado ou fondant.',
+  'contato-ambiente': 'Horizontal. Bancada do ateliê com louça branca.',
+
+  'categoria-doces-finos': 'Vertical.',
+  'categoria-brigadeiros': 'Vertical.',
+  'categoria-bem-casados': 'Vertical.',
+  'categoria-bolos': 'Vertical.',
+  'categoria-casamentos': 'Horizontal. Mesa montada no evento.',
+  'categoria-presentes': 'Vertical. Caixa fechada com lacre.',
+
+  'galeria-01': 'Horizontal.',
+  'galeria-02': 'Vertical.',
+  'galeria-03': 'Quadrada.',
+  'galeria-04': 'Quadrada.',
+  'galeria-05': 'Quadrada.',
+  'galeria-06': 'Panorâmica.',
+
+  'instagram-01': 'Quadrada.',
+  'instagram-02': 'Quadrada.',
+  'instagram-03': 'Quadrada.',
+  'instagram-04': 'Quadrada.',
+} as const

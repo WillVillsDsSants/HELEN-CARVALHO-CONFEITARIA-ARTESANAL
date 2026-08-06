@@ -10,25 +10,18 @@ export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="bg-cocoa text-cream/70">
-      <div className="container py-20 md:py-24">
-        <div className="grid gap-14 md:grid-cols-12 md:gap-10">
-          <div className="md:col-span-4">
-            <Logo tone="light" />
-            <p className="mt-7 max-w-xs text-sm leading-relaxed text-cream/55 pretty">
-              Confeitaria artesanal em {site.city}. Cada peça é feita sob encomenda, em pequenas
-              quantidades.
-            </p>
-            <div className="mt-8 flex items-center gap-4">
-              <SocialLink href={whatsappLink()} label="WhatsApp">
-                <WhatsAppIcon className="size-4" />
-              </SocialLink>
-              <SocialLink href={site.instagram.url} label="Instagram">
-                <InstagramIcon className="size-4" />
-              </SocialLink>
-            </div>
-          </div>
+    <footer className="bg-olive-night text-cream/70">
+      <div className="container py-20 md:py-28">
+        {/* Assinatura larga no topo, antes das colunas. */}
+        <div className="flex flex-col gap-10 border-b border-cream/12 pb-14 lg:flex-row lg:items-end lg:justify-between">
+          <Logo tone="light" />
+          <p className="max-w-sm text-sm leading-relaxed text-cream/55 pretty lg:text-right">
+            Confeitaria artesanal em {site.city}. Cada peça é feita sob encomenda,
+            em pequenas quantidades.
+          </p>
+        </div>
 
+        <div className="grid gap-14 pt-14 md:grid-cols-12 md:gap-10">
           <nav className="md:col-span-3" aria-label="Navegação do rodapé">
             <FooterTitle>Navegação</FooterTitle>
             <ul className="mt-6 space-y-3">
@@ -45,7 +38,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div className="md:col-span-2">
+          <div className="md:col-span-3">
             <FooterTitle>Especialidades</FooterTitle>
             <ul className="mt-6 space-y-3">
               {categories.map((category) => (
@@ -77,27 +70,39 @@ export function Footer() {
                   {site.email}
                 </a>
               </li>
-              <li className="pt-2 text-cream/45">{site.address}</li>
+              <li className="pt-2 text-cream/40">{site.address}</li>
             </ul>
+          </div>
 
-            <ul className="mt-7 space-y-2 text-xs text-cream/40">
+          <div className="md:col-span-3">
+            <FooterTitle>Atendimento</FooterTitle>
+            <ul className="mt-6 space-y-2.5 text-sm text-cream/55">
               {site.hours.map((entry) => (
-                <li key={entry.days} className="flex justify-between gap-4">
-                  <span>{entry.days}</span>
-                  <span>{entry.time}</span>
+                <li key={entry.days} className="flex flex-col gap-0.5">
+                  <span className="text-cream/70">{entry.days}</span>
+                  <span className="text-cream/40">{entry.time}</span>
                 </li>
               ))}
             </ul>
+
+            <div className="mt-8 flex items-center gap-3">
+              <SocialLink href={whatsappLink()} label="WhatsApp">
+                <WhatsAppIcon className="size-4" />
+              </SocialLink>
+              <SocialLink href={site.instagram.url} label="Instagram">
+                <InstagramIcon className="size-4" />
+              </SocialLink>
+            </div>
           </div>
         </div>
 
-        <div className="mt-16 h-px w-full bg-cream/10" />
-
-        <div className="mt-7 flex flex-col gap-3 text-xs text-cream/40 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col gap-3 border-t border-cream/12 pt-7 text-xs text-cream/40 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {site.fullName}
           </p>
-          <p>Feito à mão em {site.city}, {site.state}</p>
+          <p>
+            Feito à mão em {site.city}, {site.state}
+          </p>
         </div>
       </div>
     </footer>

@@ -4,8 +4,11 @@
   "private": true,
   "description": "Site institucional Helen Carvalho Doces Finos",
   "scripts": {
+    "predev": "node scripts/photo-manifest.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/photo-manifest.mjs",
     "build": "next build",
+    "photos": "node scripts/fetch-photos.mjs && node scripts/photo-manifest.mjs",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
@@ -16,6 +19,7 @@
     "@radix-ui/react-dialog": "^1.1.4",
     "@radix-ui/react-label": "^2.1.1",
     "@radix-ui/react-slot": "^1.1.1",
+    "@tailwindcss/postcss": "^4.3.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "framer-motion": "^11.15.0",
@@ -25,7 +29,6 @@
     "react-dom": "^19.0.0",
     "react-hook-form": "^7.54.2",
     "tailwind-merge": "^2.6.0",
-    "tailwindcss-animate": "^1.0.7",
     "zod": "^3.24.1"
   },
   "devDependencies": {
@@ -36,7 +39,7 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.3.0",
     "postcss": "^8.4.49",
-    "tailwindcss": "^3.4.17",
+    "tailwindcss": "^4.3.3",
     "typescript": "^5.7.3"
   }
 }

@@ -72,7 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a
           href="#conteudo"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-50 focus:bg-cocoa focus:px-5 focus:py-3 focus:text-sm focus:text-cream"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-50 focus:bg-olive-deep focus:px-5 focus:py-3 focus:text-sm focus:text-cream"
         >
           Ir para o conteúdo
         </a>

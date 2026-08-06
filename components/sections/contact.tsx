@@ -4,7 +4,6 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 
-import { Photo } from '@/components/common/photo'
 import { Reveal } from '@/components/common/reveal'
 import { Button } from '@/components/ui/button'
 import { FieldError, Input, Label, Textarea } from '@/components/ui/field'
@@ -20,16 +19,17 @@ const schema = z.object({
 
 type FormValues = z.infer<typeof schema>
 
+/**
+ * Painel verde com os dados à esquerda e o formulário sobre o creme à
+ * direita. O contraste fecha a página no verde, antes do rodapé.
+ */
 export function Contact() {
   const { register, handleSubmit, formState } = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: { name: '', phone: '', occasion: '', message: '' },
   })
 
-  /**
-   * O site não tem servidor de e-mail. A mensagem é montada e entregue
-   * no canal que a Helen realmente acompanha.
-   */
+  /** Sem servidor de e-mail: a mensagem vai para o canal que a Helen acompanha. */
   const onSubmit = (values: FormValues) => {
     const lines = [
       `Olá ${site.name.split(' ')[0]}!`,
@@ -45,30 +45,32 @@ export function Contact() {
   }
 
   return (
-    <section id="contato" className="section-y scroll-mt-24 bg-white paper">
+    <section id="contato" className="scroll-mt-28 py-24 md:py-32">
       <div className="container">
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
-          {/* Informações */}
-          <div className="lg:col-span-5">
+        <div className="grid overflow-hidden lg:grid-cols-12">
+          {/* Painel verde */}
+          <div className="bg-olive-deep px-8 py-14 text-cream sm:px-12 lg:col-span-5 lg:py-16">
             <Reveal>
-              <span className="eyebrow">Contato</span>
-              <span aria-hidden="true" className="mt-5 block h-px w-10 bg-champagne" />
-              <h2 className="mt-6 text-display-sm balance md:text-[3rem] md:leading-[1.06]">
+              <span className="text-eyebrow font-medium uppercase tracking-widest text-champagne">
+                Contato
+              </span>
+              <h2 className="mt-6 text-[2rem] leading-[1.1] text-cream balance md:text-[2.5rem]">
                 Vamos falar sobre o seu pedido
               </h2>
-              <p className="mt-6 max-w-prose text-[0.9375rem] leading-relaxed text-cocoa/65 pretty">
-                Conte a data, a ocasião e o número de convidados. Respondemos em até um dia útil.
+              <p className="mt-6 max-w-prose text-sm leading-relaxed text-cream/70 pretty">
+                Conte a data, a ocasião e o número de convidados. Respondemos em
+                até um dia útil.
               </p>
             </Reveal>
 
-            <Reveal delay={0.1} className="mt-10">
-              <dl className="space-y-6 border-t border-champagne/30 pt-8">
+            <Reveal delay={0.1}>
+              <dl className="mt-12 space-y-7 border-t border-cream/15 pt-10">
                 <Detail label="WhatsApp">
                   <a
                     href={whatsappLink()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="link-underline transition-colors duration-300 hover:text-olive"
+                    className="link-underline transition-colors duration-300 hover:text-champagne"
                   >
                     {site.phoneDisplay}
                   </a>
@@ -76,16 +78,16 @@ export function Contact() {
                 <Detail label="E-mail">
                   <a
                     href={`mailto:${site.email}`}
-                    className="link-underline transition-colors duration-300 hover:text-olive"
+                    className="link-underline transition-colors duration-300 hover:text-champagne"
                   >
                     {site.email}
                   </a>
                 </Detail>
                 <Detail label="Ateliê">{site.address}</Detail>
                 <Detail label="Atendimento">
-                  <span className="space-y-1">
+                  <span className="block space-y-1">
                     {site.hours.map((entry) => (
-                      <span key={entry.days} className="block text-sm text-cocoa/65">
+                      <span key={entry.days} className="block text-sm text-cream/65">
                         {entry.days}, {entry.time}
                       </span>
                     ))}
@@ -93,19 +95,13 @@ export function Contact() {
                 </Detail>
               </dl>
             </Reveal>
-
-            <Reveal delay={0.15} className="group mt-12 hidden lg:block">
-              <Photo
-                name="contato-ambiente"
-                alt="Bancada do ateliê com louça branca e utensílios"
-                ratio="landscape"
-                sizes="40vw"
-              />
-            </Reveal>
           </div>
 
           {/* Formulário */}
-          <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
+          <Reveal
+            delay={0.1}
+            className="bg-white px-8 py-14 sm:px-12 lg:col-span-6 lg:col-start-7 lg:py-16"
+          >
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-8" noValidate>
               <div>
                 <Label htmlFor="contact-name">Nome</Label>
@@ -148,7 +144,7 @@ export function Contact() {
                 <Button type="submit" size="lg">
                   Enviar pelo WhatsApp
                 </Button>
-                <p className="text-xs leading-relaxed text-cocoa/45">
+                <p className="text-xs leading-relaxed text-cocoa/50">
                   Sua mensagem abre direto na conversa. Nenhum dado fica salvo aqui.
                 </p>
               </div>
@@ -162,11 +158,9 @@ export function Contact() {
 
 function Detail({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-1.5 sm:flex-row sm:gap-6">
-      <dt className="w-32 shrink-0 pt-0.5 text-[0.6875rem] uppercase tracking-wider text-cocoa/40">
-        {label}
-      </dt>
-      <dd className="text-[0.9375rem] text-cocoa/75">{children}</dd>
+    <div className="flex flex-col gap-1.5">
+      <dt className="text-[0.625rem] uppercase tracking-widest text-cream/45">{label}</dt>
+      <dd className="text-[0.9375rem] text-cream/85">{children}</dd>
     </div>
   )
 }

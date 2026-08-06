@@ -4,25 +4,26 @@ import { cva, type VariantProps } from 'class-variance-authority'
 
 import { cn } from '@/lib/utils'
 
+/**
+ * Botões retangulares, em caixa alta espaçada.
+ * O verde carrega a ação principal. Nada de raio grande nem sombra.
+ */
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm font-sans text-[0.8125rem] font-semibold uppercase tracking-wider transition-all duration-500 ease-editorial disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-4 [&_svg]:shrink-0',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm font-sans text-[0.75rem] font-semibold uppercase tracking-[0.14em] transition-all duration-500 ease-editorial disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-4 [&_svg]:shrink-0',
   {
     variants: {
       variant: {
-        // Ação principal. Verde oliva sólido.
-        primary: 'bg-olive text-cream hover:bg-olive-dark',
-        // Ação secundária. Contorno fino, sem preenchimento.
+        primary: 'bg-olive text-cream hover:bg-olive-deep',
         outline:
-          'border border-cocoa/25 bg-transparent text-cocoa hover:border-cocoa/60 hover:bg-cocoa hover:text-cream',
-        // Sobre fotografia escura.
-        light:
-          'border border-cream/50 bg-cream/5 text-cream backdrop-blur-[2px] hover:bg-cream hover:text-cocoa',
-        ghost: 'text-cocoa hover:text-olive',
+          'border border-olive-deep/25 bg-transparent text-olive-deep hover:border-olive-deep hover:bg-olive-deep hover:text-cream',
+        /* Sobre campos verdes escuros. */
+        light: 'border border-cream/45 bg-transparent text-cream hover:bg-cream hover:text-olive-deep',
+        ghost: 'text-olive-deep hover:text-olive',
       },
       size: {
         sm: 'h-10 px-5',
         md: 'h-12 px-8',
-        lg: 'h-14 px-10',
+        lg: 'h-[3.25rem] px-10',
         icon: 'h-10 w-10',
       },
     },

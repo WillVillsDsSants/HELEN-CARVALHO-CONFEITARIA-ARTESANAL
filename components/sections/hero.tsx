@@ -5,39 +5,42 @@ import { Button } from '@/components/ui/button'
 import { whatsappLink } from '@/lib/whatsapp'
 import { site } from '@/lib/site'
 
+/**
+ * Composição assimétrica: texto em cinco colunas à esquerda, fotografia
+ * em sete colunas sangrando para fora da faixa à direita. Nada centralizado.
+ */
 export function Hero() {
   return (
     <section className="relative overflow-hidden pt-[var(--header-height)]">
       <div className="container">
-        <div className="grid items-center gap-12 py-14 md:py-20 lg:grid-cols-12 lg:gap-16 lg:py-24">
-          {/* Coluna editorial */}
-          <div className="lg:col-span-5 lg:pr-4">
+        <div className="grid items-end gap-12 pb-16 pt-10 md:pb-20 md:pt-16 lg:grid-cols-12 lg:gap-14 lg:pb-28">
+          <div className="lg:col-span-5 lg:pb-6">
             <p className="eyebrow animate-fade-up">
-              {site.city}, {site.state}
+              {site.city} · {site.state}
             </p>
 
             <h1
-              className="mt-7 text-display-sm animate-fade-up balance md:text-display-md lg:text-[4.25rem] lg:leading-[1.03]"
-              style={{ animationDelay: '80ms' }}
+              className="mt-8 animate-fade-up text-display-sm balance md:text-display-md lg:text-[4.5rem] lg:leading-[1.02]"
+              style={{ animationDelay: '90ms' }}
             >
-              Doces finos feitos
-              <span className="block italic text-olive">peça a peça</span>
+              Doces finos
+              <span className="mt-1 block italic text-olive">feitos peça a peça</span>
             </h1>
 
             <p
-              className="mt-8 max-w-prose animate-fade-up text-[0.9375rem] leading-relaxed text-cocoa/70 pretty md:text-base"
-              style={{ animationDelay: '160ms' }}
+              className="mt-9 max-w-prose animate-fade-up text-[0.9375rem] leading-relaxed text-cocoa/75 pretty md:text-base"
+              style={{ animationDelay: '180ms' }}
             >
-              Confeitaria artesanal para casamentos, celebrações e presentes. Produção em pequenas
-              quantidades, sempre sob encomenda.
+              Confeitaria artesanal para casamentos, celebrações e presentes.
+              Produção em pequenas quantidades, sempre sob encomenda.
             </p>
 
             <div
-              className="mt-10 flex animate-fade-up flex-col gap-3 sm:flex-row sm:items-center"
-              style={{ animationDelay: '240ms' }}
+              className="mt-11 flex animate-fade-up flex-col gap-3 sm:flex-row sm:items-center"
+              style={{ animationDelay: '270ms' }}
             >
               <Button asChild size="lg">
-                <Link href="#catalogo">Ver o catálogo</Link>
+                <Link href="#catalogo">Montar orçamento</Link>
               </Button>
               <Button asChild variant="outline" size="lg">
                 <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
@@ -45,53 +48,51 @@ export function Hero() {
                 </a>
               </Button>
             </div>
-
-            <dl
-              className="mt-14 grid animate-fade-up grid-cols-3 gap-6 border-t border-champagne/30 pt-8"
-              style={{ animationDelay: '320ms' }}
-            >
-              <Stat value="12 anos" label="de ateliê" />
-              <Stat value="+400" label="casamentos" />
-              <Stat value="100%" label="sob encomenda" />
-            </dl>
           </div>
 
-          {/* Composição fotográfica */}
-          <div className="relative lg:col-span-7">
-            <div className="group relative">
-              <Photo
-                name="hero-principal"
-                alt="Bandeja de doces finos sobre linho, iluminada por luz natural"
-                ratio="classic"
-                priority
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                className="w-full"
-              />
-            </div>
+          {/* A imagem ultrapassa a faixa central pela direita. */}
+          <div className="group relative lg:col-span-7 lg:-mr-10 xl:-mr-20">
+            <Photo
+              name="hero-principal"
+              alt="Bandeja de doces finos sobre linho, iluminada por luz natural"
+              ratio="classic"
+              priority
+              sizes="(max-width: 1024px) 100vw, 60vw"
+            />
 
-            {/* Segunda imagem, deslocada. Quebra a simetria sem desorganizar. */}
-            <div className="group absolute -bottom-10 -left-6 hidden w-40 border-8 border-cream lg:block xl:w-48">
-              <Photo
-                name="sobre-detalhe"
-                alt="Detalhe da textura de um brigadeiro finalizado à mão"
-                ratio="square"
-                sizes="12rem"
-              />
-            </div>
+            {/* Legenda vertical, como em revista impressa. */}
+            <span
+              aria-hidden="true"
+              className="absolute -left-14 bottom-0 hidden origin-bottom-left -rotate-90 text-[0.625rem] uppercase tracking-widest text-olive/70 xl:block"
+            >
+              Ateliê Helen Carvalho
+            </span>
           </div>
         </div>
+      </div>
+
+      {/* Régua de números, encostada na base da seção. */}
+      <div className="container">
+        <dl className="grid grid-cols-3 border-t border-olive/20 pb-2">
+          <Stat value="12" unit="anos" label="de ateliê" />
+          <Stat value="+400" unit="" label="casamentos atendidos" />
+          <Stat value="100%" unit="" label="sob encomenda" />
+        </dl>
       </div>
     </section>
   )
 }
 
-function Stat({ value, label }: { value: string; label: string }) {
+function Stat({ value, unit, label }: { value: string; unit: string; label: string }) {
   return (
-    <div>
+    <div className="border-r border-olive/12 py-7 pr-6 last:border-r-0">
       <dt className="sr-only">{label}</dt>
       <dd>
-        <span className="block font-serif text-2xl font-light text-cocoa md:text-3xl">{value}</span>
-        <span className="mt-1.5 block text-[0.6875rem] uppercase tracking-wider text-cocoa/45">
+        <span className="font-serif text-3xl font-light text-olive-deep md:text-4xl">
+          {value}
+          {unit && <span className="ml-1.5 text-lg text-olive">{unit}</span>}
+        </span>
+        <span className="mt-2 block text-[0.6875rem] uppercase tracking-wider text-cocoa/50">
           {label}
         </span>
       </dd>
