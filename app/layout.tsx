@@ -48,11 +48,20 @@ export const metadata: Metadata = {
     siteName: site.fullName,
     title: `${site.fullName} | Confeitaria artesanal em ${site.city}`,
     description: site.description,
+    images: [
+      {
+        url: '/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: `${site.fullName}, confeitaria artesanal em ${site.city}`,
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: site.fullName,
     description: site.description,
+    images: ['/og-image.jpg'],
   },
   robots: {
     index: true,

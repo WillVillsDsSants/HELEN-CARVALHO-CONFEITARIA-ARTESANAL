@@ -1,7 +1,7 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { z } from 'zod'
 
 import { Reveal } from '@/components/common/reveal'
@@ -24,14 +24,14 @@ type FormValues = z.infer<typeof schema>
  * direita. O contraste fecha a página no verde, antes do rodapé.
  */
 export function Contact() {
-  const { register, handleSubmit, formState } = useForm<FormValues>({
+  const { register, control, trigger, formState } = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: { name: '', phone: '', occasion: '', message: '' },
   })
 
   /** Sem servidor de e-mail: a mensagem vai para o canal que a Helen acompanha. */
-  const onSubmit = (values: FormValues) => {
-    const lines = [
+  function buildMessage(values: FormValues) {
+    return [
       `Olá ${site.name.split(' ')[0]}!`,
       '',
       values.message,
@@ -39,10 +39,20 @@ export function Contact() {
       values.occasion ? `Ocasião: ${values.occasion}` : '',
       `Meu nome é ${values.name}.`,
       `Telefone: ${values.phone}`,
-    ].filter(Boolean)
-
-    window.open(whatsappLink(lines.join('\n')), '_blank', 'noopener,noreferrer')
+    ]
+      .filter(Boolean)
+      .join('\n')
   }
+
+  /**
+   * Botão de envio é âncora, pelo mesmo motivo do drawer: a validação do
+   * react-hook-form é assíncrona e o window.open caía fora do gesto do usuário.
+   * Aqui os campos são obrigatórios, então o Zod roda de forma síncrona no
+   * clique. Se falhar, o link não navega e os erros aparecem.
+   */
+  const values = useWatch({ control })
+  const parsed = schema.safeParse(values)
+  const href = parsed.success ? whatsappLink(buildMessage(parsed.data)) : undefined
 
   return (
     <section id="contato" className="scroll-mt-28 py-24 md:py-32">
@@ -102,7 +112,11 @@ export function Contact() {
             delay={0.1}
             className="bg-white px-8 py-14 sm:px-12 lg:col-span-6 lg:col-start-7 lg:py-16"
           >
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-8" noValidate>
+            <form
+              onSubmit={(event) => event.preventDefault()}
+              className="space-y-8"
+              noValidate
+            >
               <div>
                 <Label htmlFor="contact-name">Nome</Label>
                 <Input id="contact-name" placeholder="Seu nome completo" {...register('name')} />
@@ -141,8 +155,21 @@ export function Contact() {
               </div>
 
               <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center">
-                <Button type="submit" size="lg">
-                  Enviar pelo WhatsApp
+                <Button asChild size="lg">
+                  <a
+                    href={href ?? '#'}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-disabled={!href}
+                    onClick={(event) => {
+                      if (!href) {
+                        event.preventDefault()
+                        void trigger()
+                      }
+                    }}
+                  >
+                    Enviar pelo WhatsApp
+                  </a>
                 </Button>
                 <p className="text-xs leading-relaxed text-cocoa/50">
                   Sua mensagem abre direto na conversa. Nenhum dado fica salvo aqui.

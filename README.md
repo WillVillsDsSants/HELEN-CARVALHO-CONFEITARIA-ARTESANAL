@@ -150,9 +150,8 @@ Obrigado!
 - [ ] Fotografar o catálogo e salvar em `public/fotos`
 - [ ] Confirmar preços e pedidos mínimos em `data/products.ts`
 - [ ] Confirmar e-mail e domínio em `lib/site.ts` (`url` alimenta SEO e sitemap)
-- [ ] Adicionar `public/og-image.jpg` (1200x630) e referenciar em `app/layout.tsx`
-- [ ] Adicionar `app/icon.png` para o favicon
 - [ ] Trocar os depoimentos em `data/content.ts` por nomes reais autorizados
+- [ ] Regerar `og-image.jpg` com a foto definitiva: `node scripts/brand-assets.mjs`
 
 ## Deploy
 

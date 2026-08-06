@@ -46,6 +46,40 @@ function setItems(items: QuoteItem[]) {
   persist(items)
 }
 
+/**
+ * Valida um item vindo do armazenamento.
+ *
+ * O que está salvo pode ser de uma versão anterior do catálogo ou ter sido
+ * editado à mão. Sem esta checagem, um `quantity` ausente virava NaN e
+ * contaminava o total e a mensagem do WhatsApp.
+ */
+function reviveItem(value: unknown): QuoteItem | null {
+  if (typeof value !== 'object' || value === null) return null
+  const raw = value as Record<string, unknown>
+
+  if (typeof raw.id !== 'string' || raw.id === '') return null
+  if (typeof raw.name !== 'string' || raw.name === '') return null
+
+  const toPositiveInt = (input: unknown, fallback: number) => {
+    const parsed = Math.trunc(Number(input))
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback
+  }
+
+  const minQuantity = toPositiveInt(raw.minQuantity, 1)
+  const price = Number(raw.price)
+
+  return {
+    id: raw.id,
+    name: raw.name,
+    unit: typeof raw.unit === 'string' && raw.unit ? raw.unit : 'unidade',
+    step: toPositiveInt(raw.step, 1),
+    minQuantity,
+    quantity: Math.max(minQuantity, toPositiveInt(raw.quantity, minQuantity)),
+    price: Number.isFinite(price) && price >= 0 ? price : undefined,
+    note: typeof raw.note === 'string' ? raw.note : undefined,
+  }
+}
+
 /** Lê a seleção salva. Executa uma única vez, apenas no navegador. */
 function load() {
   if (loaded || typeof window === 'undefined') return
@@ -54,9 +88,13 @@ function load() {
     const raw = window.localStorage.getItem(STORAGE_KEY)
     if (!raw) return
     const parsed: unknown = JSON.parse(raw)
-    if (Array.isArray(parsed)) {
-      state = { ...state, items: parsed as QuoteItem[] }
-    }
+    if (!Array.isArray(parsed)) return
+
+    const items = parsed
+      .map(reviveItem)
+      .filter((item): item is QuoteItem => item !== null)
+
+    if (items.length > 0) state = { ...state, items }
   } catch {
     // JSON corrompido. Começa do zero.
   }

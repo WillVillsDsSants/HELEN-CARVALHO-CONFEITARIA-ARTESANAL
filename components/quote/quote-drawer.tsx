@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { z } from 'zod'
 import { X } from 'lucide-react'
 
@@ -36,15 +36,21 @@ export function QuoteDrawer() {
     clear,
   } = useQuote()
 
-  const { register, handleSubmit, formState } = useForm<FormValues>({
+  const { register, control, formState } = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: { name: '', eventDate: '', notes: '' },
   })
 
-  const onSubmit = (values: FormValues) => {
-    const message = buildQuoteMessage(items, values)
-    window.open(whatsappLink(message), '_blank', 'noopener,noreferrer')
-  }
+  /**
+   * O envio é um link de verdade, não window.open.
+   *
+   * A validação do react-hook-form é assíncrona, então abrir a janela dentro do
+   * onSubmit acontecia fora do gesto do usuário e o navegador bloqueava como
+   * popup. Com o href pronto, o clique navega direto e funciona também no
+   * celular, onde o wa.me abre o aplicativo.
+   */
+  const values = useWatch({ control })
+  const href = whatsappLink(buildQuoteMessage(items, values))
 
   return (
     <Sheet open={isOpen} onOpenChange={(open) => !open && closeQuote()}>
@@ -63,7 +69,10 @@ export function QuoteDrawer() {
         {items.length === 0 ? (
           <EmptyState onClose={closeQuote} />
         ) : (
-          <form onSubmit={handleSubmit(onSubmit)} className="flex min-h-0 flex-1 flex-col">
+          <form
+            onSubmit={(event) => event.preventDefault()}
+            className="flex min-h-0 flex-1 flex-col"
+          >
             <div className="min-h-0 flex-1 overflow-y-auto">
               {/* Contagem e limpeza, fora da lista para não competir com os itens. */}
               <div className="flex items-center justify-between px-8 pt-7">
@@ -141,8 +150,10 @@ export function QuoteDrawer() {
                   : 'Valor de referência. A confirmação final vem no retorno da Helen.'}
               </p>
 
-              <Button type="submit" size="lg" className="mt-5 w-full">
-                Enviar pelo WhatsApp
+              <Button asChild size="lg" className="mt-5 w-full">
+                <a href={href} target="_blank" rel="noopener noreferrer">
+                  Enviar pelo WhatsApp
+                </a>
               </Button>
 
               <button
