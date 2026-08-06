@@ -4,7 +4,7 @@ import * as React from 'react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
-import { Trash2 } from 'lucide-react'
+import { X } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from '@/components/ui/sheet'
@@ -13,6 +13,7 @@ import { QuantityStepper } from '@/components/quote/quantity-stepper'
 import { useQuote } from '@/components/quote/use-quote'
 import { buildQuoteMessage, whatsappLink } from '@/lib/whatsapp'
 import { formatPrice } from '@/lib/utils'
+import type { QuoteItem } from '@/lib/types'
 
 const schema = z.object({
   name: z.string().trim().max(80, 'Nome muito longo').optional(),
@@ -47,12 +48,15 @@ export function QuoteDrawer() {
 
   return (
     <Sheet open={isOpen} onOpenChange={(open) => !open && closeQuote()}>
-      <SheetContent aria-describedby="orcamento-descricao">
-        <header className="shrink-0 border-b border-olive-deep/12 px-7 pb-6 pt-8">
+      <SheetContent
+        aria-describedby="orcamento-descricao"
+        className="sm:max-w-[30rem] lg:max-w-[34rem]"
+      >
+        <header className="shrink-0 border-b border-olive-deep/12 px-8 pb-7 pt-9">
           <SheetTitle>Seu orçamento</SheetTitle>
-          <SheetDescription id="orcamento-descricao" className="mt-2">
-            Monte a lista e envie para a Helen pelo WhatsApp. Nenhum pagamento
-            acontece aqui.
+          <SheetDescription id="orcamento-descricao" className="mt-2 pr-8">
+            Ajuste as quantidades e envie para a Helen. Nenhum pagamento acontece
+            aqui.
           </SheetDescription>
         </header>
 
@@ -60,94 +64,80 @@ export function QuoteDrawer() {
           <EmptyState onClose={closeQuote} />
         ) : (
           <form onSubmit={handleSubmit(onSubmit)} className="flex min-h-0 flex-1 flex-col">
-            <div className="min-h-0 flex-1 overflow-y-auto px-7">
-              <ul className="divide-y divide-olive-deep/10">
+            <div className="min-h-0 flex-1 overflow-y-auto">
+              {/* Contagem e limpeza, fora da lista para não competir com os itens. */}
+              <div className="flex items-center justify-between px-8 pt-7">
+                <span className="text-[0.625rem] uppercase tracking-widest text-cocoa/45">
+                  {items.length} {items.length === 1 ? 'item' : 'itens'}
+                </span>
+                <button
+                  type="button"
+                  onClick={clear}
+                  className="link-underline text-[0.6875rem] text-cocoa/45 transition-colors hover:text-olive-deep"
+                >
+                  Limpar lista
+                </button>
+              </div>
+
+              <ul className="divide-y divide-olive-deep/10 px-8">
                 {items.map((item) => (
-                  <li key={item.id} className="py-6">
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <h3 className="font-serif text-lg font-light leading-tight text-olive-deep">
-                          {item.name}
-                        </h3>
-                        <p className="mt-1 text-xs text-cocoa/55">
-                          {item.price
-                            ? `${formatPrice(item.price)} por ${item.unit}`
-                            : 'Valor sob projeto'}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => removeItem(item.id)}
-                        aria-label={`Remover ${item.name} do orçamento`}
-                        className="mt-1 text-cocoa/35 transition-colors duration-300 hover:text-olive-deep"
-                      >
-                        <Trash2 className="size-4" strokeWidth={1.25} />
-                      </button>
-                    </div>
-
-                    <div className="mt-4 flex items-center justify-between gap-4">
-                      <QuantityStepper
-                        label={item.name}
-                        value={item.quantity}
-                        step={item.step}
-                        min={item.minQuantity}
-                        unit={item.unit}
-                        onChange={(value) => setQuantity(item.id, value)}
-                      />
-                      {item.price && (
-                        <span className="text-sm tabular-nums text-olive-deep">
-                          {formatPrice(item.price * item.quantity)}
-                        </span>
-                      )}
-                    </div>
-
-                    <input
-                      type="text"
-                      value={item.note ?? ''}
-                      onChange={(event) => setNote(item.id, event.target.value)}
-                      placeholder="Observação deste item"
-                      aria-label={`Observação para ${item.name}`}
-                      className="mt-4 w-full border-0 border-b border-olive-deep/15 bg-transparent pb-2 text-sm text-olive-deep transition-colors duration-300 placeholder:text-cocoa/35 focus:border-olive focus:outline-none"
-                    />
-                  </li>
+                  <QuoteRow
+                    key={item.id}
+                    item={item}
+                    onQuantity={(value) => setQuantity(item.id, value)}
+                    onNote={(value) => setNote(item.id, value)}
+                    onRemove={() => removeItem(item.id)}
+                  />
                 ))}
               </ul>
 
-              <div className="space-y-6 border-t border-olive-deep/12 py-7">
-                <div>
-                  <Label htmlFor="quote-name">Seu nome</Label>
-                  <Input id="quote-name" placeholder="Como podemos te chamar" {...register('name')} />
-                  <FieldError>{formState.errors.name?.message}</FieldError>
-                </div>
-                <div>
-                  <Label htmlFor="quote-date">Data do evento</Label>
-                  <Input id="quote-date" type="date" {...register('eventDate')} />
-                </div>
-                <div>
-                  <Label htmlFor="quote-notes">Observações gerais</Label>
-                  <Textarea
-                    id="quote-notes"
-                    rows={3}
-                    placeholder="Entrega, embalagem, restrições alimentares"
-                    {...register('notes')}
-                  />
-                  <FieldError>{formState.errors.notes?.message}</FieldError>
+              {/* Bloco de dados, separado do inventário por superfície própria. */}
+              <div className="mt-4 bg-olive-mist/50 px-8 py-8">
+                <h3 className="text-[0.625rem] uppercase tracking-widest text-olive">
+                  Seus dados
+                </h3>
+
+                <div className="mt-7 space-y-7">
+                  <div>
+                    <Label htmlFor="quote-name">Nome</Label>
+                    <Input
+                      id="quote-name"
+                      placeholder="Como podemos te chamar"
+                      {...register('name')}
+                    />
+                    <FieldError>{formState.errors.name?.message}</FieldError>
+                  </div>
+                  <div>
+                    <Label htmlFor="quote-date">Data do evento</Label>
+                    <Input id="quote-date" type="date" {...register('eventDate')} />
+                  </div>
+                  <div>
+                    <Label htmlFor="quote-notes">Observações gerais</Label>
+                    <Textarea
+                      id="quote-notes"
+                      rows={3}
+                      placeholder="Entrega, embalagem, restrições alimentares"
+                      {...register('notes')}
+                    />
+                    <FieldError>{formState.errors.notes?.message}</FieldError>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <footer className="shrink-0 border-t border-olive-deep/12 bg-olive-mist/60 px-7 py-6">
-              <div className="flex items-baseline justify-between">
+            <footer className="shrink-0 border-t border-olive-deep/12 bg-cream px-8 py-6">
+              <div className="flex items-baseline justify-between gap-4">
                 <span className="text-[0.625rem] uppercase tracking-widest text-cocoa/55">
-                  Estimativa
+                  {hasProjectItem && estimate > 0 ? 'Parcial' : 'Estimativa'}
                 </span>
-                <span className="font-serif text-2xl font-light text-olive-deep">
+                <span className="font-serif text-[1.75rem] font-light leading-none text-olive-deep">
                   {estimate > 0 ? formatPrice(estimate) : 'Sob projeto'}
                 </span>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-cocoa/55">
+
+              <p className="mt-2.5 text-[0.6875rem] leading-relaxed text-cocoa/55">
                 {hasProjectItem && estimate > 0
-                  ? 'Há itens sob projeto na lista. O valor final vem no retorno da Helen.'
+                  ? 'Há itens sob projeto. O valor final vem no retorno da Helen.'
                   : 'Valor de referência. A confirmação final vem no retorno da Helen.'}
               </p>
 
@@ -155,27 +145,102 @@ export function QuoteDrawer() {
                 Enviar pelo WhatsApp
               </Button>
 
-              <div className="mt-4 flex items-center justify-between text-xs">
-                <button
-                  type="button"
-                  onClick={closeQuote}
-                  className="link-underline text-cocoa/60 transition-colors hover:text-olive-deep"
-                >
-                  Continuar escolhendo
-                </button>
-                <button
-                  type="button"
-                  onClick={clear}
-                  className="link-underline text-cocoa/45 transition-colors hover:text-olive-deep"
-                >
-                  Limpar lista
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={closeQuote}
+                className="link-underline mt-4 text-[0.6875rem] text-cocoa/55 transition-colors hover:text-olive-deep"
+              >
+                Continuar escolhendo
+              </button>
             </footer>
           </form>
         )}
       </SheetContent>
     </Sheet>
+  )
+}
+
+/**
+ * Linha de item. O campo de observação fica recolhido até ser pedido,
+ * porque era ele que deixava a lista impossível de varrer com o olho.
+ */
+function QuoteRow({
+  item,
+  onQuantity,
+  onNote,
+  onRemove,
+}: {
+  item: QuoteItem
+  onQuantity: (value: number) => void
+  onNote: (value: string) => void
+  onRemove: () => void
+}) {
+  const [noteOpen, setNoteOpen] = React.useState(Boolean(item.note))
+  const noteId = `nota-${item.id}`
+
+  return (
+    <li className="py-7">
+      <div className="flex items-start justify-between gap-5">
+        <div className="min-w-0">
+          <h3 className="font-serif text-[1.0625rem] font-light leading-snug text-olive-deep">
+            {item.name}
+          </h3>
+          <p className="mt-1.5 text-[0.6875rem] text-cocoa/55">
+            {item.price ? `${formatPrice(item.price)} por ${item.unit}` : 'Valor sob projeto'}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={onRemove}
+          aria-label={`Remover ${item.name} do orçamento`}
+          className="-mr-1 -mt-1 shrink-0 p-1 text-cocoa/30 transition-colors duration-300 hover:text-olive-deep"
+        >
+          <X className="size-4" strokeWidth={1.5} />
+        </button>
+      </div>
+
+      <div className="mt-5 flex items-center justify-between gap-4">
+        <QuantityStepper
+          label={item.name}
+          value={item.quantity}
+          step={item.step}
+          min={item.minQuantity}
+          unit={item.unit}
+          onChange={onQuantity}
+        />
+        {item.price && (
+          <span className="text-[0.9375rem] tabular-nums text-olive-deep">
+            {formatPrice(item.price * item.quantity)}
+          </span>
+        )}
+      </div>
+
+      {noteOpen ? (
+        <div className="mt-5">
+          <label htmlFor={noteId} className="sr-only">
+            Observação para {item.name}
+          </label>
+          <input
+            id={noteId}
+            type="text"
+            autoFocus={!item.note}
+            value={item.note ?? ''}
+            onChange={(event) => onNote(event.target.value)}
+            placeholder="Ex.: fita verde, sem lactose"
+            className="w-full border-0 border-b border-olive-deep/15 bg-transparent pb-2 text-sm text-olive-deep transition-colors duration-300 placeholder:text-cocoa/35 focus:border-olive focus:outline-none"
+          />
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setNoteOpen(true)}
+          className="mt-4 text-[0.6875rem] text-cocoa/45 transition-colors duration-300 hover:text-olive"
+        >
+          + Observação
+        </button>
+      )}
+    </li>
   )
 }
 
