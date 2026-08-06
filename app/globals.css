@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --header-height: 4.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    :root {
+      --header-height: 5.5rem;
+    }
+  }
+
+  * {
+    @apply border-champagne/25;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-height) + 1.5rem);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif font-light text-cocoa;
+  }
+
+  ::selection {
+    background-color: #e2d3b4;
+    color: #5b4030;
+  }
+
+  :focus-visible {
+    outline: 1px solid #7e8f55;
+    outline-offset: 3px;
+  }
+
+  /* Barra de rolagem discreta, alinhada a paleta. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f6f2ea;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #e2d3b4;
+    border: 3px solid #f6f2ea;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #c5a46a;
+  }
+}
+
+@layer components {
+  /* Sobrelinha em caixa alta usada como assinatura editorial das secoes. */
+  .eyebrow {
+    @apply text-eyebrow font-medium uppercase tracking-widest text-olive;
+  }
+
+  /* Filete fino de champanhe. Substitui bordas pesadas. */
+  .hairline {
+    @apply h-px w-full bg-champagne/35;
+  }
+
+  .link-underline {
+    @apply relative inline-block;
+  }
+  .link-underline::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-500 ease-editorial;
+  }
+  .link-underline:hover::after {
+    @apply origin-left scale-x-100;
+  }
+
+  /* Textura de papel. Quase imperceptivel, evita o achatamento digital. */
+  .paper {
+    background-image: radial-gradient(rgba(91, 64, 48, 0.035) 1px, transparent 1px);
+    background-size: 3px 3px;
+  }
+}
+
+@layer utilities {
+  .section-y {
+    @apply py-20 md:py-28 lg:py-36;
+  }
+
+  .balance {
+    text-wrap: balance;
+  }
+
+  .pretty {
+    text-wrap: pretty;
+  }
+}
